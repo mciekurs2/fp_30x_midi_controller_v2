@@ -11,6 +11,7 @@ import 'package:fp_30x_midi_controller_v2/domain/models/chord.dart';
 import 'package:fp_30x_midi_controller_v2/domain/models/game_mode.dart';
 import 'package:fp_30x_midi_controller_v2/domain/models/game_settings.dart';
 import 'package:fp_30x_midi_controller_v2/domain/models/music_key.dart';
+import 'package:fp_30x_midi_controller_v2/domain/models/pitch.dart';
 import 'package:fp_30x_midi_controller_v2/domain/models/song.dart';
 
 /// Plays [presses] in order, holding each down, and returns every verdict.
@@ -55,6 +56,18 @@ void main() {
         expect(exercise.target, isNot(previous));
         previous = exercise.target;
       }
+    });
+
+    test('every key of every chosen octave is dealt, and nothing else', () {
+      final octaves = GameSettings.octaveBounds.toSet();
+      final exercise = SingleNoteExercise(octaves: octaves, random: Random(1));
+      final dealt = <int>{};
+      for (var i = 0; i < 5000; i++) {
+        final target = exercise.target;
+        dealt.add(target);
+        exercise.grade(pressed: target, held: {target});
+      }
+      expect(dealt, midiPool(octaves).toSet());
     });
 
     test('only the lowest unspent key reads as the attempt', () {

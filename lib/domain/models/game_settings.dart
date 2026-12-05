@@ -15,6 +15,7 @@ class GameSettings {
     this.chordKey = MusicKey.cMajor,
     this.songAsset,
     this.hands = PlayHands.right,
+    this.hideNoteName = true,
   }) : octaves = (octaves == null || octaves.isEmpty)
            ? defaultOctaves
            : octaves;
@@ -43,6 +44,15 @@ class GameSettings {
   /// Sheet-music mode: which hand(s) the player is graded on.
   final PlayHands hands;
 
+  /// Single note: whether the target's name under the staff is withheld, so
+  /// the note has to be read off the staff. Hidden by default.
+  final bool hideNoteName;
+
+  /// Whether the name row under the staff is drawn. Only a mode offering the
+  /// knob honours it, so hiding it in one mode never blanks another's.
+  bool get showsNoteName =>
+      !hideNoteName || !mode.hasKnob(SettingKnob.noteName);
+
   /// `null` is untimed, the one distinction the HUD and clock branch on.
   Duration? get timeLimit =>
       untimed || !mode.timed ? null : Duration(seconds: durationSeconds);
@@ -68,6 +78,7 @@ class GameSettings {
     MusicKey? chordKey,
     String? songAsset,
     PlayHands? hands,
+    bool? hideNoteName,
   }) {
     return GameSettings(
       mode: mode ?? this.mode,
@@ -77,6 +88,7 @@ class GameSettings {
       chordKey: chordKey ?? this.chordKey,
       songAsset: songAsset ?? this.songAsset,
       hands: hands ?? this.hands,
+      hideNoteName: hideNoteName ?? this.hideNoteName,
     );
   }
 
@@ -89,6 +101,7 @@ class GameSettings {
       other.chordKey == chordKey &&
       other.songAsset == songAsset &&
       other.hands == hands &&
+      other.hideNoteName == hideNoteName &&
       other.octaves.length == octaves.length &&
       other.octaves.containsAll(octaves);
 
@@ -101,5 +114,6 @@ class GameSettings {
     chordKey,
     songAsset,
     hands,
+    hideNoteName,
   );
 }

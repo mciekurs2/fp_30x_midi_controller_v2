@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../notation/widgets/staff_names.dart';
 import '../view_models/game_controller.dart';
+import '../view_models/game_settings_controller.dart';
 
 /// How far the names sit in from the bottom of the screen, mirroring the HUD's
 /// inset at the top — they hang off the screen, not off the staff they name.
@@ -22,6 +23,10 @@ class GameNames extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final shown = ref.watch(
+      gameSettingsControllerProvider.select((s) => s.showsNoteName),
+    );
+    if (!shown) return const SizedBox.shrink();
     final asked = ref.watch(
       gameControllerProvider.select(
         // `hits` counts the asks: the cursor alone stands still in every mode

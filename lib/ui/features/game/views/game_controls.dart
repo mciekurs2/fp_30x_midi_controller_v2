@@ -105,6 +105,7 @@ class _SettingsSheet extends ConsumerWidget {
         if (knobs.contains(SettingKnob.duration)) const _DurationKnob(),
         if (knobs.contains(SettingKnob.chordKey)) const _KeyKnob(),
         if (knobs.contains(SettingKnob.octaves)) const _OctavesKnob(),
+        if (knobs.contains(SettingKnob.noteName)) const _NoteNameKnob(),
         // Hands first: it is the choice a round is most often changed for, and
         // the song list is long enough to push anything under it off the sheet.
         if (knobs.contains(SettingKnob.hands)) const _HandsKnob(),
@@ -199,6 +200,28 @@ class _OctavesKnob extends ConsumerWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+class _NoteNameKnob extends ConsumerWidget {
+  const _NoteNameKnob();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hidden = ref.watch(
+      gameSettingsControllerProvider.select((s) => s.hideNoteName),
+    );
+    return SwitchListTile(
+      contentPadding: .zero,
+      title: Text(
+        'Hide note name',
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      value: hidden,
+      onChanged: ref
+          .read(gameSettingsControllerProvider.notifier)
+          .setHideNoteName,
     );
   }
 }
