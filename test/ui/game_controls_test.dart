@@ -93,6 +93,7 @@ void main() {
     await openSettings(tester);
     expect(find.text('Time limit'), findsOneWidget);
     expect(find.text('Octaves'), findsOneWidget);
+    expect(find.text('Hide note name'), findsOneWidget);
     expect(find.text('Key'), findsNothing);
     expect(find.text('Song'), findsNothing);
     await dismiss(tester);
@@ -101,6 +102,7 @@ void main() {
     await openSettings(tester);
     expect(find.text('Key'), findsOneWidget);
     expect(find.text('Octaves'), findsOneWidget);
+    expect(find.text('Hide note name'), findsNothing);
     await dismiss(tester);
 
     await chooseMode(tester, GameMode.song);

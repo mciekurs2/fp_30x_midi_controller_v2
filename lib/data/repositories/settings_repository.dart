@@ -41,6 +41,9 @@ class SettingsRepository {
             await _prefs.getString('${_prefix}hands'),
           ) ??
           defaults.hands,
+      hideNoteName:
+          await _prefs.getBool('${_prefix}hideNoteName') ??
+          defaults.hideNoteName,
     );
   }
 
@@ -55,6 +58,7 @@ class SettingsRepository {
       settings.chordKey.tonality.name,
     );
     await _prefs.setString('${_prefix}hands', settings.hands.name);
+    await _prefs.setBool('${_prefix}hideNoteName', settings.hideNoteName);
     if (settings.songAsset case final song?) {
       await _prefs.setString('${_prefix}song', song);
     }

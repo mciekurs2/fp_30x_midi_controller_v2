@@ -40,6 +40,9 @@ class GameSettingsController extends _$GameSettingsController {
 
   void setHands(PlayHands hands) => _update(state.copyWith(hands: hands));
 
+  void setHideNoteName(bool hide) =>
+      _update(state.copyWith(hideNoteName: hide));
+
   /// An empty set is ignored rather than saved — [GameSettings] would fall back
   /// to its default pool anyway, which would read as the chips resetting.
   void setOctaves(Set<int> octaves) {

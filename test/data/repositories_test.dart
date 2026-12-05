@@ -22,6 +22,7 @@ void main() {
         chordKey: MusicKey.minor(3),
         songAsset: 'assets/songs/x.song',
         hands: PlayHands.left,
+        hideNoteName: false,
       );
 
       await repository.save(settings);
@@ -34,6 +35,13 @@ void main() {
       expect(restored.chordKey, settings.chordKey);
       expect(restored.songAsset, settings.songAsset);
       expect(restored.hands, PlayHands.left);
+      expect(restored.hideNoteName, isFalse);
+    });
+
+    test('the note name is hidden only where the mode offers the knob', () {
+      expect(GameSettings().showsNoteName, isFalse);
+      expect(GameSettings(hideNoteName: false).showsNoteName, isTrue);
+      expect(GameSettings(mode: GameMode.chords).showsNoteName, isTrue);
     });
 
     test('a fresh install loads the defaults', () async {
